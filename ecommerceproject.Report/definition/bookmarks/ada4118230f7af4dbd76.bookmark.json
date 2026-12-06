@@ -1,0 +1,42 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "P2 Resumo fechado",
+  "name": "ada4118230f7af4dbd76",
+  "options": {
+    "targetVisualNames": [
+      "10a718230033594fa174",
+      "a6f66311167e8bce5ff2"
+    ],
+    "suppressData": true,
+    "applyOnlyToTargetVisuals": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "9f19f10b223f60641f8d",
+    "sections": {
+      "9f19f10b223f60641f8d": {
+        "visualContainers": {
+          "10a718230033594fa174": {
+            "singleVisual": {
+              "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "a6f66311167e8bce5ff2": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

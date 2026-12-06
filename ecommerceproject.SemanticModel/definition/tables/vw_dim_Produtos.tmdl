@@ -1,0 +1,57 @@
+table vw_dim_Produtos
+	lineageTag: e042368c-86ac-4ffb-8493-aa1ecb30c095
+
+	column Id_Produto
+		dataType: int64
+		formatString: 0
+		lineageTag: ab805879-4ed4-4d25-af14-428a4a4dd93e
+		summarizeBy: none
+		sourceColumn: Id_Produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Produto
+		dataType: string
+		lineageTag: 7422ab25-2647-4f97-acc4-449c3c5fe9bf
+		summarizeBy: none
+		sourceColumn: Nome_Produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria_Produto
+		dataType: string
+		lineageTag: a6d998eb-84e8-4df2-a48b-d26ba6d32a19
+		summarizeBy: none
+		sourceColumn: Categoria_Produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Preco_Unitario
+		dataType: double
+		lineageTag: 6eb286d4-7f18-4395-a973-d54a1b1e93cc
+		summarizeBy: none
+		sourceColumn: Preco_Unitario
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition vw_dim_Produtos = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database(".", "DB_Analise_Vendas"),
+				    dbo_vw_dim_Produtos = Fonte{[Schema="dbo",Item="vw_dim_Produtos"]}[Data]
+				in
+				    dbo_vw_dim_Produtos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,22 @@
+relationship 069a41c5-f3c2-4b83-99c7-607baca28cf9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_dim_Clientes.Data_Cadastro
+	toColumn: LocalDateTable_496d4bc9-17ac-4059-a6bc-9e3d1b8531ea.Date
+
+relationship AutoDetected_2a36103e-7f21-4929-920a-1522c82ddc10
+	fromColumn: vw_fato_Vendas.Id_Cliente
+	toColumn: vw_dim_Clientes.Id_Cliente
+
+relationship AutoDetected_ca1293d9-7b53-47aa-860f-ac99542531e1
+	fromColumn: vw_fato_Vendas.Id_Produto
+	toColumn: vw_dim_Produtos.Id_Produto
+
+relationship 4bb86579-2848-4fb5-b164-3ed1ba8638eb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.Date
+	toColumn: LocalDateTable_5577625b-ef70-48ad-ba49-ebe80e5aa81c.Date
+
+relationship 9c559f46-2b9c-79d5-2632-90e83a4bfb90
+	fromColumn: vw_fato_Vendas.Data_Pedido
+	toColumn: dCalendario.Date
+

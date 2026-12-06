@@ -1,0 +1,88 @@
+table vw_dim_Clientes
+	lineageTag: 18f682a5-9018-446f-bf52-005270679093
+
+	column Id_Cliente
+		dataType: int64
+		formatString: 0
+		lineageTag: a9d79a9c-2658-4046-ba54-c6953fb92f73
+		summarizeBy: none
+		sourceColumn: Id_Cliente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Idade
+		dataType: int64
+		formatString: 0
+		lineageTag: d321ac0f-76d6-4ab7-b06e-2ae95224ffc8
+		summarizeBy: sum
+		sourceColumn: Idade
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: fd79c07f-bf93-462e-b461-e37f6a73f27f
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Cadastro
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: eaa559f0-c034-421c-a6a4-2355de5990a7
+		summarizeBy: none
+		sourceColumn: Data_Cadastro
+
+		variation Variation
+			isDefault
+			relationship: 069a41c5-f3c2-4b83-99c7-607baca28cf9
+			defaultHierarchy: LocalDateTable_496d4bc9-17ac-4059-a6bc-9e3d1b8531ea.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Segmento_Cliente
+		dataType: string
+		lineageTag: 705ad493-b541-4ec9-8a88-17744cb2df40
+		summarizeBy: none
+		sourceColumn: Segmento_Cliente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Faixa Etária' =
+			
+			SWITCH(
+			    TRUE(),
+			    vw_dim_Clientes[Idade] < 20, "Adolescentes",
+			    vw_dim_Clientes[Idade] >= 20 && vw_dim_Clientes[Idade] <= 59, "Adultos",
+			    vw_dim_Clientes[Idade] >= 60, "Idosos",
+			    "Não Definido"
+			)
+		lineageTag: 75d06751-75e3-4e1b-8234-dbeccffec5de
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_dim_Clientes = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database(".", "DB_Analise_Vendas"),
+				    dbo_vw_dim_Clientes = Fonte{[Schema="dbo",Item="vw_dim_Clientes"]}[Data]
+				in
+				    dbo_vw_dim_Clientes
+
+	annotation PBI_ResultType = Table
+

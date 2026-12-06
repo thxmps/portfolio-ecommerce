@@ -1,0 +1,26 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["vw_dim_Clientes","vw_dim_Produtos","vw_fato_Vendas","_Medidas","vw_fato_Financeiro_Simulado"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table vw_dim_Clientes
+ref table DateTableTemplate_5fc48c16-2c63-4504-8250-33022753939b
+ref table LocalDateTable_496d4bc9-17ac-4059-a6bc-9e3d1b8531ea
+ref table vw_dim_Produtos
+ref table vw_fato_Vendas
+ref table _Medidas
+ref table dCalendario
+ref table LocalDateTable_5577625b-ef70-48ad-ba49-ebe80e5aa81c
+
+ref cultureInfo pt-BR
+
