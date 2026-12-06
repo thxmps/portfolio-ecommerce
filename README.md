@@ -545,4 +545,4 @@ A base não tem custos reais nem valores reembolsados. Para estimar a margem, fo
 
 ---
 
-**Autor:** Thompson · [LinkedIn](#) · [Portfólio](#)
+**Autor:** Thompson
