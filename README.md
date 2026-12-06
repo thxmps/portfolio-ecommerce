@@ -7,7 +7,13 @@ Dashboard executivo em **SQL Server + Power BI** que mostra onde descontos, canc
 ![DAX](https://img.shields.io/badge/DAX-164%20medidas-0F2A43)
 ![PBIP](https://img.shields.io/badge/formato-PBIP%20%2F%20TMDL-1F7A8C)
 
-![Capa do dashboard](docs/img/capa.png)
+<div align="center">
+
+[![Ver dashboard interativo](https://img.shields.io/badge/%E2%96%B6%20VER%20DASHBOARD%20INTERATIVO-0F2A43?style=for-the-badge&logo=powerbi&logoColor=F2C811)](https://app.powerbi.com/view?r=eyJrIjoiY2M5MDQ5OTgtNTRjZS00NWQ5LTgzMjAtMTA2YmVhNDYzN2EyIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9)
+
+</div>
+
+[![Capa do dashboard](docs/img/capa.png)](https://app.powerbi.com/view?r=eyJrIjoiY2M5MDQ5OTgtNTRjZS00NWQ5LTgzMjAtMTA2YmVhNDYzN2EyIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9)
 
 ---
 
