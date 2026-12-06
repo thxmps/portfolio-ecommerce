@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "P5 Filtros aberto",
+  "name": "e5af4bbec4c7abd86f1d",
+  "options": {
+    "targetVisualNames": [
+      "14d4a2a690f241355818",
+      "252071030558d1378789",
+      "af7f35d78bc122d174ed",
+      "1c2864391a831f8138d9",
+      "68f52f7890e94b38fdbe",
+      "5cabc87204dad3f1d3b3",
+      "9c14fcada909318bcd1f",
+      "f2cf251fd900e7853e45",
+      "0e57bc93157dba58ee5a"
+    ],
+    "suppressData": true,
+    "applyOnlyToTargetVisuals": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "1b09533562cb3802871e",
+    "sections": {
+      "1b09533562cb3802871e": {
+        "visualContainers": {
+          "14d4a2a690f241355818": {
+            "singleVisual": {
+              "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
+              "objects": {}
+            }
+          },
+          "252071030558d1378789": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "af7f35d78bc122d174ed": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "1c2864391a831f8138d9": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "68f52f7890e94b38fdbe": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "5cabc87204dad3f1d3b3": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "9c14fcada909318bcd1f": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "f2cf251fd900e7853e45": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "0e57bc93157dba58ee5a": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

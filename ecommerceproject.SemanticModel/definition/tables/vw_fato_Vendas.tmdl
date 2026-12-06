@@ -1,0 +1,248 @@
+table vw_fato_Vendas
+	lineageTag: 00cd66c0-fadf-4039-a468-9c60d59eb47d
+
+	column Id_Pedido
+		dataType: int64
+		formatString: 0
+		lineageTag: 39b59b31-ad1c-4afb-b426-0a0dc327250e
+		summarizeBy: sum
+		sourceColumn: Id_Pedido
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id_Cliente
+		dataType: int64
+		formatString: 0
+		lineageTag: d13ca70f-515f-4497-9279-1a4cfcaca925
+		summarizeBy: none
+		sourceColumn: Id_Cliente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id_Produto
+		dataType: int64
+		formatString: 0
+		lineageTag: 30fd1ae4-5a82-40ce-b61b-d005eabacd55
+		summarizeBy: none
+		sourceColumn: Id_Produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Pedido
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 44a7d035-17f0-416d-9c57-9b2bcfccbece
+		summarizeBy: none
+		sourceColumn: Data_Pedido
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: c0e52fda-1e3b-46d2-9fae-250627f8b3e6
+		summarizeBy: sum
+		sourceColumn: Quantidade
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Desconto
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 194870ed-4d40-4e2c-8ad2-f935418443b4
+		summarizeBy: sum
+		sourceColumn: Desconto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Preco_Unitario
+		dataType: double
+		lineageTag: 936b1fcc-14f3-4a05-bcee-c17d4d30a0d0
+		summarizeBy: sum
+		sourceColumn: Preco_Unitario
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Valor_Venda
+		dataType: double
+		lineageTag: 36440f38-2240-41fb-ad8e-c169562f3aa6
+		summarizeBy: sum
+		sourceColumn: Valor_Venda
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Valor_Pedido
+		dataType: double
+		lineageTag: ea481ca9-e70b-4df6-bece-08d50d950d95
+		summarizeBy: sum
+		sourceColumn: Valor_Pedido
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Metodo_Pagamento
+		dataType: string
+		lineageTag: bc3c4b09-e710-4e37-b52c-1fcd4e85ebe6
+		summarizeBy: none
+		sourceColumn: Metodo_Pagamento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_Pedido
+		dataType: string
+		lineageTag: f24db53b-2b06-45ac-8056-6070cc4af63e
+		summarizeBy: none
+		sourceColumn: Status_Pedido
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flag_Data_Incompativel
+		dataType: string
+		lineageTag: a92c3c26-b5b9-4bcd-a007-e1dcebe21559
+		summarizeBy: none
+		sourceColumn: Flag_Data_Incompativel
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_Desconto = IF(vw_fato_Vendas[Desconto] > 0, "Com Desconto", "Sem Desconto")
+		lineageTag: 2173bad8-1a8b-42b9-9474-6761c5b99f21
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Custo_Total_Produtos_Simulado
+		dataType: double
+		lineageTag: 64b6d43b-1553-434b-97f5-86a894c75c94
+		summarizeBy: sum
+		sourceColumn: Custo_Total_Produtos_Simulado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Custo_Produto_Nao_Recuperado
+		dataType: double
+		lineageTag: f275cd2b-5c38-4cd8-a103-de4b4435bb1c
+		summarizeBy: sum
+		sourceColumn: Custo_Produto_Nao_Recuperado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Valor_Taxa_Pagamento
+		dataType: double
+		lineageTag: a4254945-04e8-452a-9177-60c5c6a9dd10
+		summarizeBy: sum
+		sourceColumn: Valor_Taxa_Pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Valor_Comissao
+		dataType: double
+		lineageTag: 9a8a824b-35d8-41a1-9e8f-88a2958b9932
+		summarizeBy: sum
+		sourceColumn: Valor_Comissao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Valor_Frete_Absorvido_Empresa
+		dataType: double
+		lineageTag: 8cf59966-3eb9-4273-886d-30878e4e8668
+		summarizeBy: sum
+		sourceColumn: Valor_Frete_Absorvido_Empresa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Valor_Embalagem
+		dataType: double
+		lineageTag: b15fd5f2-7655-480c-a8dd-3a4098ddec91
+		summarizeBy: sum
+		sourceColumn: Valor_Embalagem
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Valor_Logistica_Reversa
+		dataType: double
+		lineageTag: ca52d0d0-b4cb-4de0-a079-22ca454fcb3f
+		summarizeBy: sum
+		sourceColumn: Valor_Logistica_Reversa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total_Despesas_Variaveis_Simuladas
+		dataType: double
+		lineageTag: 910040f1-3d4f-4052-a74c-f9321612d09b
+		summarizeBy: sum
+		sourceColumn: Total_Despesas_Variaveis_Simuladas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Margem_Contribuicao_Simulada
+		dataType: double
+		lineageTag: 84d454bd-fa25-46a1-bcae-d614ede916d8
+		summarizeBy: sum
+		sourceColumn: Margem_Contribuicao_Simulada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition vw_fato_Vendas = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database(".", "DB_Analise_Vendas"),
+				    dbo_vw_fato_Vendas = Fonte{[Schema="dbo",Item="vw_fato_Vendas"]}[Data],
+				    #"Consultas Mescladas" = Table.NestedJoin(dbo_vw_fato_Vendas, {"Id_Pedido"}, vw_fato_Financeiro_Simulado, {"Id_Pedido"}, "vw_fato_Financeiro_Simulado", JoinKind.LeftOuter),
+				    #"vw_fato_Financeiro_Simulado Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "vw_fato_Financeiro_Simulado", {"Custo_Total_Produtos_Simulado", "Custo_Produto_Nao_Recuperado", "Valor_Taxa_Pagamento", "Valor_Comissao", "Valor_Frete_Absorvido_Empresa", "Valor_Embalagem", "Valor_Logistica_Reversa", "Total_Despesas_Variaveis_Simuladas", "Margem_Contribuicao_Simulada"}, {"Custo_Total_Produtos_Simulado", "Custo_Produto_Nao_Recuperado", "Valor_Taxa_Pagamento", "Valor_Comissao", "Valor_Frete_Absorvido_Empresa", "Valor_Embalagem", "Valor_Logistica_Reversa", "Total_Despesas_Variaveis_Simuladas", "Margem_Contribuicao_Simulada"})
+				in
+				    #"vw_fato_Financeiro_Simulado Expandido"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

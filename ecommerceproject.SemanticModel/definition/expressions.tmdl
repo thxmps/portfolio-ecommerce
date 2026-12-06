@@ -1,0 +1,12 @@
+expression vw_fato_Financeiro_Simulado =
+		let
+		    Fonte = Sql.Database(".", "DB_Analise_Vendas"),
+		    dbo_vw_fato_Financeiro_Simulado = Fonte{[Schema="dbo",Item="vw_fato_Financeiro_Simulado"]}[Data]
+		in
+		    dbo_vw_fato_Financeiro_Simulado
+	lineageTag: f0861116-ee80-416b-b4d6-821641880f4c
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

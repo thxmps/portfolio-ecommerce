@@ -1,0 +1,7 @@
+# Power BI (PBIP): arquivos locais e de cache
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Windows: ícone e configuração de pasta
+desktop.ini
+FolderIcon-*.ico
