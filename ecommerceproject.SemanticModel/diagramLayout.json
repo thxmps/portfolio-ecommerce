@@ -4,14 +4,14 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 3,
+        "x": 0,
         "y": 0
       },
       "nodes": [
         {
           "location": {
-            "x": 618.38305001469371,
-            "y": -32.844697959846144
+            "x": 585.38305001469371,
+            "y": 113
           },
           "nodeIndex": "vw_dim_Clientes",
           "nodeLineageTag": "18f682a5-9018-446f-bf52-005270679093",
@@ -23,8 +23,8 @@
         },
         {
           "location": {
-            "x": 50,
-            "y": 9.1404128197548289
+            "x": 32,
+            "y": 76
           },
           "nodeIndex": "vw_dim_Produtos",
           "nodeLineageTag": "e042368c-86ac-4ffb-8493-aa1ecb30c095",
@@ -36,8 +36,8 @@
         },
         {
           "location": {
-            "x": 334.20156119318523,
-            "y": -50
+            "x": 309.20156119318523,
+            "y": 196
           },
           "nodeIndex": "vw_fato_Vendas",
           "nodeLineageTag": "00cd66c0-fadf-4039-a468-9c60d59eb47d",
@@ -49,8 +49,8 @@
         },
         {
           "location": {
-            "x": 852.38305001469371,
-            "y": 98
+            "x": 860.38305001469371,
+            "y": 290
           },
           "nodeIndex": "_Medidas",
           "nodeLineageTag": "0c497327-a20c-41a3-a9fc-1c7fb1d9f47c",
@@ -62,10 +62,11 @@
         },
         {
           "location": {
-            "x": 1086.3830500146937,
-            "y": 50
+            "x": 585.38305001469371,
+            "y": 382
           },
           "nodeIndex": "dCalendario",
+          "nodeLineageTag": "1b758b4b-6bc9-4990-ad0a-7e1a58ddf8c4",
           "size": {
             "height": 200,
             "width": 234
