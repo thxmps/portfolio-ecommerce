@@ -35,16 +35,15 @@ Dashboard executivo em **SQL Server + Power BI** que mostra onde descontos, canc
 
 ## Principais resultados
 
-**Visão geral (pedidos válidos):** receita bruta de **2,47 mi** · receita líquida de **2,28 mi** · **35.431 pedidos** · margem de contribuição simulada de **372,3 mil (16,3%)**.
+**Venda realizada:** R$ 2,28 mi · **Margem de contribuição estimada:** R$ 372,3 mil (16,3%)
 
-| # | Achado | Evidência | Onde agir |
+| # | Achado | Impacto | O que fazer |
 |---|---|---|---|
-| 1 | **O desconto não se paga** | 187,2 mil concedidos · volume sobe **+0,4%** contra **+13,2%** necessários para compensar | Política de descontos |
-| 2 | **Cancelamentos são a maior perda de receita** | **1.747 pedidos (4,9%)** · **130,7 mil** não realizados · maior taxa: Tablet (7,0%) | Processo pré-envio |
-| 3 | **Devoluções consomem margem** | **1.102 pedidos (3,1%)** · margem de **−41,5 mil**, que anula **10%** da margem dos pedidos concluídos | Qualidade e logística |
-| 4 | **Três produtos puxam a margem para baixo** | Monitor **negativo (−1,3%)** · Desk Lamp (6,8%) e Tablet (8,9%) contra média de 16,3% | Preço, custo e mix |
-| 5 | **Clientes com margem negativa** | **698 de 9.139 (7,6%)** · −20,3 mil no total · 42 estão entre os 25% que mais faturam | Carteira de clientes |
-| 6 | **O problema é estrutural** | Margem de 16,1% a 16,7% nos três segmentos · cancelamento parecido entre categorias | Regras gerais, não ações pontuais |
+| 1 | **Desconto é o maior ralo de margem** | ≈ R$ 133,1 mil | Limitar descontos de 15% ou mais |
+| 2 | **Cancelamentos tiram receita** | R$ 130,7 mil | Registrar e tratar os motivos |
+| 3 | **Devoluções consomem margem** | R$ 41,5 mil | Investigar as causas |
+| 4 | **Há produtos que rendem pouco** | Monitor dá prejuízo | Rever Monitor, Desk Lamp e Tablet |
+| 5 | **Há clientes com margem negativa** | −R$ 20,3 mil | Classificar clientes pelo comportamento |
 
 > ⚠️ Margens são **estimativas** com custos simulados, não lucro real. Só entram pedidos com `Flag_Data_Incompativel = "Normal"`.
 
@@ -62,7 +61,7 @@ Cinco páginas com visuais em **HTML Content** gerados por DAX, menu de navegaç
 
 **Quanto da receita se perde entre a venda e o resultado?**
 
-`KPIs` · `Cascata do vazamento` · `Cancelados e devolvidos por mês` · `Taxas por categoria e segmento`
+`Impacto das devoluções` · `Cancelados e devolvidos por mês` · `Categorias e segmentos`
 
 </div>
 
@@ -80,9 +79,9 @@ Cinco páginas com visuais em **HTML Content** gerados por DAX, menu de navegaç
 
 ### Eficiência dos Descontos
 
-**O desconto gera volume suficiente para se pagar?**
+**Quanto o desconto reduz a margem?**
 
-`Margem por faixa de desconto` · `Desconto por categoria` · `Margem trimestral`
+`Margem por desconto` · `Com e sem desconto por categoria` · `Margem por trimestre`
 
 </div>
 
@@ -102,7 +101,7 @@ Cinco páginas com visuais em **HTML Content** gerados por DAX, menu de navegaç
 
 **Quais produtos e categorias contribuem pouco?**
 
-`Ranking de margem por produto` · `Peso na venda x peso na margem` · `Perdas com devoluções`
+`Margem por produto` · `Rendimento por categoria` · `Perdas com devoluções`
 
 </div>
 
@@ -122,7 +121,7 @@ Cinco páginas com visuais em **HTML Content** gerados por DAX, menu de navegaç
 
 **Quais clientes faturam muito e contribuem pouco?**
 
-`Margem por comportamento de compra` · `Margem por segmento` · `Faixas de clientes (decis)`
+`Margem por comportamento de compra` · `Margem por segmento` · `Quem sustenta e quem drena a margem`
 
 </div>
 
