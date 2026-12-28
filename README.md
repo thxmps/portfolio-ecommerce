@@ -1,198 +1,84 @@
-# Eficiência Comercial e Proteção de Receita — E-commerce
+# Eficiência Comercial e Proteção de Receita
 
-Dashboard executivo em **SQL Server + Power BI** que mostra onde descontos, cancelamentos e devoluções corroem a receita e a margem de contribuição estimada, e quais produtos e clientes concentram o problema.
+Uma loja on-line vende mais, mas a diretoria acha que a margem não está vindo junto. Neste projeto eu procuro onde ela fica pelo caminho, com SQL Server e Power BI.
 
-![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?logo=microsoftsqlserver&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?logo=powerbi&logoColor=black)
-![DAX](https://img.shields.io/badge/DAX-164%20medidas-0F2A43)
-![PBIP](https://img.shields.io/badge/formato-PBIP%20%2F%20TMDL-1F7A8C)
-
-<div align="center">
-
-[![Ver dashboard interativo](https://img.shields.io/badge/%E2%96%B6%20VER%20DASHBOARD%20INTERATIVO-0F2A43?style=for-the-badge&logo=powerbi&logoColor=F2C811)](https://app.powerbi.com/view?r=eyJrIjoiY2M5MDQ5OTgtNTRjZS00NWQ5LTgzMjAtMTA2YmVhNDYzN2EyIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9)
-
-</div>
+**[Abrir o dashboard interativo](https://app.powerbi.com/view?r=eyJrIjoiY2M5MDQ5OTgtNTRjZS00NWQ5LTgzMjAtMTA2YmVhNDYzN2EyIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9)**
 
 [![Capa do dashboard](docs/img/capa.png)](https://app.powerbi.com/view?r=eyJrIjoiY2M5MDQ5OTgtNTRjZS00NWQ5LTgzMjAtMTA2YmVhNDYzN2EyIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9)
 
----
+## O pedido
 
-## Sumário
-- [Pergunta de negócio](#pergunta-de-negócio)
-- [Resposta em 30 segundos](#resposta-em-30-segundos)
-- [Onde a margem se perde](#onde-a-margem-se-perde)
-- [O que eu faria](#o-que-eu-faria)
-- [O que os dados não permitem afirmar](#o-que-os-dados-não-permitem-afirmar)
-- [O dashboard](#o-dashboard)
-- [Camada SQL](#camada-sql)
-- [Arquitetura e modelagem](#arquitetura-e-modelagem)
-- [Premissas financeiras (dados simulados)](#premissas-financeiras-dados-simulados)
-- [Decisões técnicas](#decisões-técnicas)
-- [Limitações](#limitações)
+É um cenário de treino, com pedidos de 2024 a junho de 2026. A diretoria pergunta:
 
----
+> A margem não acompanhou as vendas. É o desconto ou a devolução? Quanto custa?
 
-## Pergunta de negócio
+## A margem ficou mesmo para trás?
 
-> "O faturamento subiu, mas a margem não acompanhou. Acho que estamos dando desconto demais, e o financeiro reclamou de devolução também. Consegue ver quanto isso está custando e onde está o problema? Quero levar na reunião de diretoria."
+Só em parte. Em 2025 as vendas cresceram 65,3% e a margem ficou no lugar: 16,4% em 2024 e 16,5% em 2025.
 
-Cenário de treino. Período: 2024 a junho de 2026.
+O problema aparece em 2026. De janeiro a junho, contra os mesmos meses de 2025, as vendas caíram 1,4% e a margem desceu de 16,5% para 15,9%. O desconto médio subiu de 7,49% para 7,82% no mesmo período.
 
-## Resposta em 30 segundos
+## O desconto pesa mais que a devolução
 
-**Em 2025 a margem acompanhou o faturamento. Em 2026 ela começou a cair.**
+Quanto maior o desconto, menor a margem. Com 30%, a venda dá prejuízo.
 
-**Total do período:** venda realizada de R$ 2,28 mi e margem de contribuição estimada de R$ 372,3 mil (16,3%).
-
-| Comparação | Venda realizada | Margem de contribuição | Desconto |
-|---|---|---|---|
-| 2025 x 2024 | +65,3% (R$ 673 mil → R$ 1,11 mi) | 16,4% → 16,5% | 7,50% → 7,55% |
-| jan–jun 2026 x jan–jun 2025 | −1,4% (R$ 500 mil → R$ 493 mil) | 16,5% → 15,9% | 7,49% → 7,82% |
-
-## Onde a margem se perde
-
-**O desconto é o principal ponto.** Quanto maior o desconto, menor a margem:
-
-| Desconto | 0% | 5% | 10% | 15% | 20% | 30% |
+| Desconto | sem | 5% | 10% | 15% | 20% | 30% |
 |---|---|---|---|---|---|---|
-| Margem | 22,2% | 18,6% | 14,2% | 9,4% | 4,8% | **−8,8%** |
+| Margem | 22,2% | 18,6% | 14,2% | 9,4% | 4,8% | -8,8% |
 
-Depois vêm os cancelamentos (R$ 130,7 mil de receita que não aconteceu) e as devoluções (R$ 41,5 mil de margem).
+![Página de descontos](docs/img/p2_png.png)
 
-## O que eu faria
+Em dinheiro, o desconto tirou até R$ 133,1 mil de margem. As devoluções tiraram R$ 41,5 mil, 3,2 vezes menos.
 
-1. **Suspender o desconto de 30%**, que vende com prejuízo.
-2. **Testar um limite para 15% e 20%** em uma categoria, acompanhando volume e margem em reais. Essas faixas ainda dão margem positiva: cortar sem testar pode custar vendas.
-3. **Passar a registrar o motivo** de cancelamentos e devoluções. Hoje a base não informa.
-4. **Rever preço e custo** de Desk Lamp e Tablet. O Monitor é o único com margem negativa, mas o valor é pequeno (−R$ 195).
+Os cancelamentos somam R$ 130,7 mil, mas isso é venda que não chegou a acontecer. Por isso não coloquei na mesma conta.
 
-## O que os dados não permitem afirmar
+Entre os produtos, Desk Lamp (6,8%) e Tablet (8,9%) ficam bem abaixo da margem média de 16,3%. O Monitor fecha no vermelho, mas por pouco: R$ 195.
 
-- Os R$ 133,1 mil de margem perdida com desconto supõem que as mesmas vendas aconteceriam sem desconto. É um teto, não um ganho garantido.
-- Custos e despesas são **simulados**: a margem é uma estimativa, não lucro.
-- Só entram pedidos com `Flag_Data_Incompativel = "Normal"`.
+## O que eu levaria para a reunião
+
+1. Parar o desconto de 30%.
+2. Testar um limite para os descontos de 15% e 20% em parte das vendas. Eles ainda dão margem, e cortar sem testar pode derrubar o volume.
+3. Passar a registrar o motivo de cada cancelamento e devolução. Hoje a base não tem essa informação.
+4. Rever preço e custo de Desk Lamp e Tablet.
+
+## Até onde dá para confiar
+
+- Custos, taxas, fretes e reembolsos são simulados. A margem serve para comparar cenários, não é o lucro da loja.
+- O valor do desconto é um teto, porque supõe que as mesmas vendas aconteceriam sem ele.
+- Deixei de fora 13.767 dos 49.198 pedidos (28%) porque a data da compra é anterior ao cadastro do cliente. É muita coisa. Numa empresa de verdade, eu levaria isso a quem cuida do cadastro antes de fechar qualquer número.
 
 ## O dashboard
 
-Cinco páginas com visuais em **HTML Content** gerados por DAX, menu de navegação, filtros e comparação com o período anterior.
+| Página | O que responde |
+|---|---|
+| 1. Vazamento de Receita | Quanto se perde entre a venda e o resultado? |
+| 2. Eficiência dos Descontos | Quanto o desconto reduz a margem? |
+| 3. Produtos e Categorias | Quais produtos contribuem pouco? |
+| 4. Clientes e Segmentos | Quem compra muito e deixa pouca margem? |
+| 5. Resposta Final | Onde a diretoria deve agir? |
 
+Da página 1 à 4, o botão **Resumo executivo** abre a leitura da página em frases curtas. Elas são escritas por regras em DAX e mudam junto com os filtros.
+
+<details>
+<summary><b>Ver as cinco páginas</b></summary>
 <br>
-
-<div align="center">
-
-![Página 01](https://img.shields.io/badge/P%C3%81GINA-01-0F2A43?style=for-the-badge)
-
-### Vazamento de Receita
-
-**Quanto da receita se perde entre a venda e o resultado?**
-
-`Impacto das devoluções` · `Cancelados e devolvidos por mês` · `Categorias e segmentos`
-
-</div>
 
 ![Vazamento de Receita](docs/img/p1_png.png)
-
-<br>
-
----
-
-<br>
-
-<div align="center">
-
-![Página 02](https://img.shields.io/badge/P%C3%81GINA-02-0F2A43?style=for-the-badge)
-
-### Eficiência dos Descontos
-
-**Quanto o desconto reduz a margem?**
-
-`Margem por desconto` · `Com e sem desconto por categoria` · `Margem por trimestre`
-
-</div>
-
 ![Eficiência dos Descontos](docs/img/p2_png.png)
-
-<br>
-
----
-
-<br>
-
-<div align="center">
-
-![Página 03](https://img.shields.io/badge/P%C3%81GINA-03-0F2A43?style=for-the-badge)
-
-### Produtos e Categorias
-
-**Quais produtos e categorias contribuem pouco?**
-
-`Margem por produto` · `Rendimento por categoria` · `Perdas com devoluções`
-
-</div>
-
 ![Produtos e Categorias](docs/img/p3_png.png)
-
-<br>
-
----
-
-<br>
-
-<div align="center">
-
-![Página 04](https://img.shields.io/badge/P%C3%81GINA-04-0F2A43?style=for-the-badge)
-
-### Clientes e Segmentos
-
-**Quais clientes faturam muito e contribuem pouco?**
-
-`Margem por comportamento de compra` · `Margem por segmento` · `Quem sustenta e quem drena a margem`
-
-</div>
-
 ![Clientes e Segmentos](docs/img/p4_png.png)
-
-<br>
-
----
-
-<br>
-
-<div align="center">
-
-![Página 05](https://img.shields.io/badge/P%C3%81GINA-05-0F2A43?style=for-the-badge)
-
-### Resposta Final
-
-**Onde a diretoria deve agir?**
-
-`Resposta direta` · `Onde o dinheiro fica na mesa` · `Prioridades para decisão`
-
-</div>
-
 ![Resposta Final](docs/img/p5_png.png)
 
-<br>
+</details>
 
----
+## Como fiz
 
-### Resumo executivo
-Da P1 à P4, o botão **Resumo executivo ›** abre um painel com a leitura da página em 30 segundos:
+No SQL Server, o caminho teve quatro passos:
 
-- **A resposta desta página:** uma frase que responde à pergunta da página.
-- **O que os gráficos mostram:** três achados com o número principal.
-- **Pontos para decisão:** duas ações sugeridas.
-
-O texto não é fixo nem gerado por IA: são regras em DAX que seguem os filtros da página, então números e conclusões mudam com o filtro.
-
-## Camada SQL
-
-Antes do Power BI, os dados passaram por quatro etapas no SQL Server:
-
-1. **Validação:** contagem de quantidades e valores zerados ou negativos, pedidos anteriores ao cadastro do cliente e idades fora do normal.
-2. **Tratamento:** criação de `dbo.Vendas_Tratadas`, sem registros inválidos e com a coluna `Flag_Data_Incompativel`.
-3. **Views para o Power BI:** dimensões de clientes e produtos e fato de vendas, com nomes de colunas em português.
-4. **Camada financeira simulada:** `vw_Rentabilidade_Pedido_Simulada` calcula custos, despesas e margem por pedido; `vw_fato_Financeiro_Simulado` entrega esses campos ao Power BI, que os junta à fato pelo `Id_Pedido`.
+1. Conferi quantidades e valores zerados ou negativos, compras anteriores ao cadastro e idades fora do normal.
+2. Criei a tabela tratada `dbo.Vendas_Tratadas`, sem os registros inválidos e com uma coluna que marca as datas incompatíveis.
+3. Criei as views de clientes, produtos e vendas para o Power BI.
+4. Calculei custos, despesas e margem por pedido numa camada simulada.
 
 <details>
 <summary><b>Validação e tratamento</b></summary>
@@ -521,7 +407,7 @@ FROM Calculos;
 ```
 </details>
 
-## Arquitetura e modelagem
+### Modelo
 
 ```mermaid
 flowchart LR
@@ -536,17 +422,15 @@ flowchart LR
     G --> I[Dashboard executivo]
 ```
 
-- **Esquema estrela:** fato `vw_fato_Vendas` + dimensões de clientes, produtos e calendário.
-- **Tabela `_Medidas`** organizada em pastas por tema e por página.
-- **PBIP/TMDL:** modelo e relatório em texto, versionáveis no Git.
+É um esquema estrela, com a tabela de vendas no centro e clientes, produtos e calendário em volta. O projeto está em PBIP/TMDL, então modelo e relatório ficam em texto no Git. As contas principais estão explicadas em **[medidas-dax](medidas-dax/README.md)**.
 
 ![Modelo de dados](docs/img/modelo.png)
 
-## Premissas financeiras (dados simulados)
+### Premissas da margem
 
 > ℹ️ **Uso de IA:** os dados financeiros simulados (custos, despesas, reembolsos e margem) e os scripts SQL que os geram e calculam foram criados com apoio de IA. A base comercial original não foi alterada por esse processo.
 
-A base não tem custos reais nem valores reembolsados. Para estimar a margem, foram simulados:
+A base não tem custos reais nem valores reembolsados. Para estimar a margem, foram usadas estas premissas:
 
 | Item | Premissa |
 |---|---|
@@ -560,18 +444,10 @@ A base não tem custos reais nem valores reembolsados. Para estimar a margem, fo
 
 **Margem de Contribuição Simulada** = receita após reembolso − custo não recuperado − despesas variáveis.
 
-## Decisões técnicas
+Outras decisões:
 
-- `Valor_Venda` e `Valor_Pedido` eram idênticos na origem: tratados como **uma** receita.
-- Pedidos com data incompatível com o cadastro ficam fora das taxas.
-- Cancelamento é receita não realizada; devolução é venda reembolsada com custo econômico.
-- Eficiência do desconto = aumento de volume obtido ÷ aumento necessário para compensar o desconto.
-
-## Limitações
-
-- Custos e despesas são **simulados com apoio de IA**: a margem é uma estimativa, não lucro.
-- Não inclui despesas fixas, tributos e outros custos operacionais.
-- `Cidade` é a cidade do cliente, não o local de entrega.
+- `Valor_Venda` e `Valor_Pedido` eram iguais na origem e viraram uma receita só.
+- Cancelamento é receita que não aconteceu. Devolução é venda reembolsada, com custo para a loja.
 
 ---
 
