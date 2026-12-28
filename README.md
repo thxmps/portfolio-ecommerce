@@ -6,6 +6,18 @@ Uma loja on-line vende mais, mas a diretoria acha que a margem não está vindo 
 
 **[Abrir o dashboard interativo](https://app.powerbi.com/view?r=eyJrIjoiY2M5MDQ5OTgtNTRjZS00NWQ5LTgzMjAtMTA2YmVhNDYzN2EyIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9)**
 
+<details>
+<summary><h3>Ver as cinco páginas (clique para abrir)</h3></summary>
+<br>
+
+![Vazamento de Receita](docs/img/p1_png.png)
+![Eficiência dos Descontos](docs/img/p2_png.png)
+![Produtos e Categorias](docs/img/p3_png.png)
+![Clientes e Segmentos](docs/img/p4_png.png)
+![Resposta Final](docs/img/p5_png.png)
+
+</details>
+
 [![Capa do dashboard](docs/img/capa.png)](https://app.powerbi.com/view?r=eyJrIjoiY2M5MDQ5OTgtNTRjZS00NWQ5LTgzMjAtMTA2YmVhNDYzN2EyIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9)
 
 ## O pedido
@@ -67,353 +79,22 @@ Os valores são estimativas sobre todo o período, de 2024 a junho de 2026. O de
 
 Da página 1 à 4, o botão **Resumo executivo** abre a leitura da página em frases curtas. Elas são escritas por regras em DAX e mudam junto com os filtros.
 
-<details>
-<summary><b>Ver as cinco páginas</b></summary>
-<br>
-
-![Vazamento de Receita](docs/img/p1_png.png)
-![Eficiência dos Descontos](docs/img/p2_png.png)
-![Produtos e Categorias](docs/img/p3_png.png)
-![Clientes e Segmentos](docs/img/p4_png.png)
-![Resposta Final](docs/img/p5_png.png)
-
-</details>
-
 ## Como fiz
 
 No SQL Server, o caminho teve quatro passos:
 
 1. Conferi quantidades e valores zerados ou negativos, compras anteriores ao cadastro e idades fora do normal.
 2. Criei a tabela tratada `dbo.Vendas_Tratadas`, sem os registros inválidos e com uma coluna que marca as datas incompatíveis.
-3. Criei as views de clientes, produtos e vendas para o Power BI.
-4. Calculei custos, despesas e margem por pedido numa camada simulada.
+3. Calculei custos, despesas e margem por pedido numa camada simulada.
+4. Criei as views de clientes, produtos e vendas para o Power BI.
 
-<details>
-<summary><b>Validação e tratamento</b></summary>
+O código está na pasta **[sql](sql)**, na ordem em que roda:
 
-```sql
--- quantidade de vendas com quantity negativa ou zero
-SELECT 
-    COUNT(*) AS Qtd_Quantidade_Invalida 
-FROM dbo.Import_Vendas 
-WHERE Quantity <= 0;
-
--- quantidade de vendas com valor financeiro negativo ou zero
-SELECT 
-    COUNT(*) AS Qtd_Valores_Invalidos 
-FROM dbo.Import_Vendas 
-WHERE Sales <= 0 OR OrderValue <= 0;
-
--- pedidos feitos antes da data de cadastro do cliente
-SELECT 
-    COUNT(*) AS Qtd_Data_Incompativel 
-FROM dbo.Import_Vendas 
-WHERE OrderDate < SignupDate;
-
--- idades fora do alcance normal (< 12 ou > 100)
-SELECT 
-    COUNT(*) AS Qtd_Idade_Anormal 
-FROM dbo.Import_Vendas 
-WHERE Age < 12 OR Age > 100;
-
--- tabela limpa e tratada para visualização
-SELECT 
-    OrderID,
-    CustomerID,
-    OrderDate,
-    ProductID,
-    Quantity,
-    Discount,
-    PaymentMethod,
-    Status,
-    Age,
-    City,
-    SignupDate,
-    CustomerSegment,
-    ProductName,
-    Category,
-    UnitPrice,
-    Sales,
-    OrderValue,
-    -- coluna auxiliar para sinalizar inconsistência de data
-    CASE 
-        WHEN OrderDate < SignupDate THEN 'Compra antes de Cadastro'
-        ELSE 'Normal'
-    END AS Flag_Data_Incompativel
-INTO dbo.Vendas_Tratadas
-FROM dbo.Import_Vendas
-WHERE Quantity > 0 
-  AND Sales > 0 
-  AND OrderValue > 0;
-```
-</details>
-
-<details>
-<summary><b>Views para o Power BI</b></summary>
-
-```sql
-CREATE VIEW dbo.vw_dim_Clientes AS
-SELECT DISTINCT
-    CustomerID AS Id_Cliente,
-    Age AS Idade,
-    City AS Cidade,
-    SignupDate AS Data_Cadastro,
-    CustomerSegment AS Segmento_Cliente
-FROM dbo.Vendas_Tratadas;
-
-CREATE VIEW dbo.vw_dim_Produtos AS
-SELECT DISTINCT
-    ProductID AS Id_Produto,
-    ProductName AS Nome_Produto,
-    Category AS Categoria_Produto,
-    ROUND(UnitPrice, 2) AS Preco_Unitario
-FROM dbo.Vendas_Tratadas;
-
-CREATE VIEW dbo.vw_fato_Vendas AS
-SELECT 
-    OrderID AS Id_Pedido,
-    CustomerID AS Id_Cliente,
-    ProductID AS Id_Produto,
-    OrderDate AS Data_Pedido,
-    Quantity AS Quantidade,
-    ROUND(Discount, 2) AS Desconto,
-    ROUND(UnitPrice, 2) AS Preco_Unitario,
-    ROUND(Sales, 2) AS Valor_Venda,
-    ROUND(OrderValue, 2) AS Valor_Pedido,
-    PaymentMethod AS Metodo_Pagamento,
-    Status AS Status_Pedido,
-    Flag_Data_Incompativel
-FROM dbo.Vendas_Tratadas;
-
-CREATE VIEW dbo.vw_fato_Financeiro_Simulado AS
-SELECT
-    Id_Pedido,
-    Custo_Total_Produtos_Simulado,
-    Custo_Produto_Nao_Recuperado,
-    Valor_Taxa_Pagamento,
-    Valor_Comissao,
-    Valor_Frete_Absorvido_Empresa,
-    Valor_Embalagem,
-    Valor_Logistica_Reversa,
-    Total_Despesas_Variaveis_Simuladas,
-    Margem_Contribuicao_Simulada
-FROM dbo.vw_Rentabilidade_Pedido_Simulada;
-```
-</details>
-
-<details>
-<summary><b>Custos, despesas e margem simulados</b></summary>
-
-```sql
-CREATE VIEW dbo.vw_Rentabilidade_Pedido_Simulada AS
-
-WITH Base AS (
-    SELECT
-        f.OrderID,
-        f.CustomerID,
-        f.ProductID,
-        f.OrderDate,
-        f.Quantity,
-        CAST(f.Discount AS DECIMAL(9,4)) AS Percentual_Desconto,
-        CAST(f.Sales AS DECIMAL(18,2)) AS Valor_Pedido_Registrado,
-        f.Status,
-        f.Flag_Data_Incompativel,
-
-        CAST(ROUND(
-            CAST(f.Quantity AS DECIMAL(18,4))
-            * CAST(p.UnitPrice AS DECIMAL(18,4)), 2
-        ) AS DECIMAL(18,2)) AS Valor_Total_Preco_Tabela,
-
-        CAST(ROUND(
-            CAST(f.Quantity AS DECIMAL(18,4))
-            * CAST(p.UnitPrice AS DECIMAL(18,4))
-            * CAST(f.Discount AS DECIMAL(9,4)) / 100, 2
-        ) AS DECIMAL(18,2)) AS Valor_Desconto_Teorico,
-
-        c.Custo_Unitario AS Custo_Unitario_Simulado,
-
-        CAST(ROUND(
-            CAST(f.Quantity AS DECIMAL(18,4))
-            * c.Custo_Unitario, 2
-        ) AS DECIMAL(18,2)) AS Custo_Total_Produtos_Simulado,
-
-        e.Percentual_Taxa_Pagamento,
-        e.Valor_Taxa_Pagamento,
-        e.Percentual_Comissao,
-        e.Valor_Comissao,
-
-        e.Valor_Frete_Total_Estimado,
-        e.Valor_Frete_Cobrado_Cliente,
-        e.Valor_Frete_Envio AS Valor_Frete_Absorvido_Empresa,
-
-        e.Valor_Embalagem,
-        e.Valor_Logistica_Reversa,
-
-        r.Data_Reembolso,
-        r.Valor_Reembolsado AS Valor_Reembolso_Simulado,
-        r.Produto_Reintegrado AS Produto_Reintegrado_Ao_Estoque,
-
-        COALESCE(
-            r.Percentual_Recuperacao_Custo, 0
-        ) AS Percentual_Recuperacao_Custo
-
-    FROM dbo.fato_Vendas AS f
-
-    INNER JOIN dbo.dim_Produtos AS p
-        ON f.ProductID = p.ProductID
-
-    LEFT JOIN dbo.Despesas_Pedido_Simuladas AS e
-        ON f.OrderID = e.Id_Pedido
-
-    LEFT JOIN dbo.Reembolsos_Simulados AS r
-        ON f.OrderID = r.Id_Pedido
-
-    OUTER APPLY (
-        SELECT TOP (1)
-            cp.Custo_Unitario
-        FROM dbo.Custo_Produtos_Simulado AS cp
-        WHERE cp.Id_Produto = f.ProductID
-          AND CAST(f.OrderDate AS DATE) >= cp.Data_Inicio
-          AND (
-              cp.Data_Fim IS NULL
-              OR CAST(f.OrderDate AS DATE) <= cp.Data_Fim
-          )
-        ORDER BY cp.Data_Inicio DESC
-    ) AS c
-),
-
-Calculos AS (
-    SELECT
-        *,
-
-        CASE
-            WHEN Status = 'Completed'
-                THEN Valor_Total_Preco_Tabela
-                     - Valor_Pedido_Registrado
-            ELSE 0
-        END AS Valor_Reducao_Registrada,
-
-        CAST(
-            CASE
-                WHEN Status = 'Completed'
-                    THEN (Valor_Total_Preco_Tabela
-                          - Valor_Pedido_Registrado)
-                         - Valor_Desconto_Teorico
-                ELSE 0
-            END
-            AS DECIMAL(18,2)
-        ) AS Diferenca_Desconto_Registrado_vs_Teorico,
-
-        CASE
-            WHEN Status = 'Cancelled'
-                THEN Valor_Pedido_Registrado
-            ELSE 0
-        END AS Valor_Pedido_Cancelado,
-
-        CASE
-            WHEN Status = 'Returned'
-                THEN Valor_Pedido_Registrado
-            ELSE 0
-        END AS Valor_Produtos_Devolvidos,
-
-        CASE
-            WHEN Status IN ('Completed', 'Returned')
-                THEN Valor_Pedido_Registrado
-                     - COALESCE(Valor_Reembolso_Simulado, 0)
-            ELSE 0
-        END AS Valor_Venda_Apos_Reembolso,
-
-        CAST(
-            CASE
-                WHEN Status = 'Cancelled' THEN 0
-                WHEN Custo_Unitario_Simulado IS NULL THEN NULL
-                WHEN Status = 'Completed'
-                    THEN Custo_Total_Produtos_Simulado
-                WHEN Status = 'Returned'
-                    THEN ROUND(
-                        Custo_Total_Produtos_Simulado
-                        * (1 - Percentual_Recuperacao_Custo / 100.0),
-                        2
-                    )
-                ELSE 0
-            END
-            AS DECIMAL(18,2)
-        ) AS Custo_Produto_Nao_Recuperado,
-
-        COALESCE(Valor_Taxa_Pagamento, 0)
-        + COALESCE(Valor_Comissao, 0)
-        + COALESCE(Valor_Frete_Absorvido_Empresa, 0)
-        + COALESCE(Valor_Embalagem, 0)
-        + COALESCE(Valor_Logistica_Reversa, 0)
-        AS Total_Despesas_Variaveis_Simuladas
-
-    FROM Base
-)
-
-SELECT
-    OrderID AS Id_Pedido,
-    CustomerID AS Id_Cliente,
-    ProductID AS Id_Produto,
-    OrderDate AS Data_Pedido,
-    Quantity AS Quantidade,
-    Percentual_Desconto,
-    Status AS Status_Pedido,
-    Flag_Data_Incompativel,
-
-    Valor_Total_Preco_Tabela,
-    Valor_Desconto_Teorico,
-    Valor_Reducao_Registrada,
-    Diferenca_Desconto_Registrado_vs_Teorico,
-    Valor_Pedido_Registrado,
-    Valor_Venda_Apos_Reembolso,
-    Valor_Pedido_Cancelado,
-    Valor_Produtos_Devolvidos,
-    Valor_Reembolso_Simulado,
-
-    Custo_Unitario_Simulado,
-    Custo_Total_Produtos_Simulado,
-    Custo_Produto_Nao_Recuperado,
-
-    Data_Reembolso,
-    Produto_Reintegrado_Ao_Estoque,
-    Percentual_Recuperacao_Custo,
-
-    Percentual_Taxa_Pagamento,
-    Valor_Taxa_Pagamento,
-    Percentual_Comissao,
-    Valor_Comissao,
-
-    Valor_Frete_Total_Estimado,
-    Valor_Frete_Cobrado_Cliente,
-    Valor_Frete_Absorvido_Empresa,
-    Valor_Embalagem,
-    Valor_Logistica_Reversa,
-
-    Total_Despesas_Variaveis_Simuladas,
-
-    CAST(
-        CASE
-            WHEN Status = 'Cancelled' THEN 0
-            WHEN Custo_Unitario_Simulado IS NULL THEN NULL
-            ELSE ROUND(
-                Valor_Venda_Apos_Reembolso
-                - Custo_Produto_Nao_Recuperado
-                - Total_Despesas_Variaveis_Simuladas,
-                2
-            )
-        END
-        AS DECIMAL(18,2)
-    ) AS Margem_Contribuicao_Simulada,
-
-    CASE
-        WHEN Custo_Unitario_Simulado IS NULL
-            THEN 'Custo simulado ausente'
-        ELSE 'Custo simulado disponível'
-    END AS Status_Custo_Simulado
-
-FROM Calculos;
-```
-</details>
+| Arquivo | O que faz |
+|---|---|
+| [01_validacao_e_tratamento.sql](sql/01_validacao_e_tratamento.sql) | Confere a base e cria a tabela tratada |
+| [02_margem_simulada.sql](sql/02_margem_simulada.sql) | Calcula custos, despesas e margem por pedido |
+| [03_views.sql](sql/03_views.sql) | Views que o Power BI lê |
 
 ### Modelo
 
