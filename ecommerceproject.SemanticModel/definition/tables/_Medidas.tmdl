@@ -3149,7 +3149,7 @@ table _Medidas
 		displayFolder: 8 Página 5 - Resposta Final\HTML Content
 		lineageTag: 56ebb4f3-987e-4491-b523-df620f9e86c3
 
-	/// Base do cabeçalho minimalista (marca E-commerce Dashboard com ícone SVG próprio, moldura do menu, título e resumo dos filtros). As medidas HTML Pn Cabecalho trocam {TITULO}, {CHIP} e {DIR}. Ícone também salvo em SVG\icone_ecommerce_dashboard.svg.
+	/// Base do cabeçalho minimalista (marca E-commerce Dashboard com ícone SVG próprio, moldura do menu, título e resumo dos filtros). As medidas HTML Pn Cabecalho trocam {TITULO}, {CHIP} e {DIR}. Ícone também salvo em docs\img\icone_ecommerce_dashboard.svg.
 	measure 'HTML Cabecalho Base' =
 			VAR _ncat = COUNTROWS(VALUES(vw_dim_Produtos[Categoria_Produto]))
 			VAR _nseg = COUNTROWS(VALUES(vw_dim_Clientes[Segmento_Cliente]))

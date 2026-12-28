@@ -2,6 +2,8 @@
 
 Uma loja on-line vende mais, mas a diretoria acha que a margem não está vindo junto. Neste projeto eu procuro onde ela fica pelo caminho, com SQL Server e Power BI.
 
+**Resposta:** a margem acompanhou as vendas em 2025 e começou a cair em 2026. O que mais tira margem é o desconto.
+
 **[Abrir o dashboard interativo](https://app.powerbi.com/view?r=eyJrIjoiY2M5MDQ5OTgtNTRjZS00NWQ5LTgzMjAtMTA2YmVhNDYzN2EyIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9)**
 
 [![Capa do dashboard](docs/img/capa.png)](https://app.powerbi.com/view?r=eyJrIjoiY2M5MDQ5OTgtNTRjZS00NWQ5LTgzMjAtMTA2YmVhNDYzN2EyIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9)
@@ -18,6 +20,8 @@ Só em parte. Em 2025 as vendas cresceram 65,3% e a margem ficou no lugar: 16,4%
 
 O problema aparece em 2026. De janeiro a junho, contra os mesmos meses de 2025, as vendas caíram 1,4% e a margem desceu de 16,5% para 15,9%. O desconto médio subiu de 7,49% para 7,82% no mesmo período.
 
+Em dinheiro essa queda ainda é pequena, cerca de R$ 3 mil no semestre. O que pesa é o desconto somado em todo o período.
+
 ## O desconto pesa mais que a devolução
 
 Quanto maior o desconto, menor a margem. Com 30%, a venda dá prejuízo.
@@ -28,7 +32,7 @@ Quanto maior o desconto, menor a margem. Com 30%, a venda dá prejuízo.
 
 ![Página de descontos](docs/img/p2_png.png)
 
-Em dinheiro, o desconto tirou até R$ 133,1 mil de margem. As devoluções tiraram R$ 41,5 mil, 3,2 vezes menos.
+Em dinheiro, o desconto tirou até R$ 133,1 mil de margem. As devoluções tiraram R$ 41,5 mil, ou seja, o desconto pesa 3,2 vezes mais.
 
 Os cancelamentos somam R$ 130,7 mil, mas isso é venda que não chegou a acontecer. Por isso não coloquei na mesma conta.
 
@@ -36,10 +40,14 @@ Entre os produtos, Desk Lamp (6,8%) e Tablet (8,9%) ficam bem abaixo da margem m
 
 ## O que eu levaria para a reunião
 
-1. Parar o desconto de 30%.
-2. Testar um limite para os descontos de 15% e 20% em parte das vendas. Eles ainda dão margem, e cortar sem testar pode derrubar o volume.
-3. Passar a registrar o motivo de cada cancelamento e devolução. Hoje a base não tem essa informação.
-4. Rever preço e custo de Desk Lamp e Tablet.
+| Ação | Quanto vale | Como saber se deu certo |
+|---|---|---|
+| 1. Parar o desconto de 30% | R$ 6,4 mil de prejuízo evitado | Nenhuma faixa de desconto com margem negativa |
+| 2. Testar um limite para 15% e 20% em parte das vendas | Cerca de R$ 25 mil, se rendessem como o desconto de 10% sem perder volume | A margem sobe sem o volume cair no grupo testado |
+| 3. Registrar o motivo de cancelamentos e devoluções | É o caminho para atacar os R$ 41,5 mil das devoluções | Todo caso com motivo preenchido |
+| 4. Rever preço e custo de Desk Lamp e Tablet | Cerca de R$ 21 mil, se chegassem à margem média | Margem dos dois perto de 16,3% |
+
+Os valores são estimativas sobre todo o período, de 2024 a junho de 2026. O desconto de 30% vem primeiro por ser o único que dá prejuízo e o mais simples de desligar, mesmo não sendo o que mais vale.
 
 ## Até onde dá para confiar
 
