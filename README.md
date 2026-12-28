@@ -430,7 +430,7 @@ flowchart LR
     G --> I[Dashboard executivo]
 ```
 
-É um esquema estrela, com a tabela de vendas no centro e clientes, produtos e calendário em volta. O projeto está em PBIP/TMDL, então modelo e relatório ficam em texto no Git. As contas principais estão explicadas em **[medidas-dax](medidas-dax/README.md)**.
+É um esquema estrela, com a tabela de vendas no centro e clientes, produtos e calendário em volta. As contas principais estão explicadas em **[medidas-dax](medidas-dax/README.md)**.
 
 ![Modelo de dados](docs/img/modelo.png)
 

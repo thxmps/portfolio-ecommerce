@@ -5,3 +5,8 @@
 # Windows: ícone e configuração de pasta
 desktop.ini
 FolderIcon-*.ico
+
+# o projeto do power bi fica só no computador
+ecommerceproject.Report/
+ecommerceproject.SemanticModel/
+ecommerceproject.pbip
