@@ -19,7 +19,10 @@ Dashboard executivo em **SQL Server + Power BI** que mostra onde descontos, canc
 
 ## Sumário
 - [Pergunta de negócio](#pergunta-de-negócio)
-- [Principais resultados](#principais-resultados)
+- [Resposta em 30 segundos](#resposta-em-30-segundos)
+- [Onde a margem se perde](#onde-a-margem-se-perde)
+- [O que eu faria](#o-que-eu-faria)
+- [O que os dados não permitem afirmar](#o-que-os-dados-não-permitem-afirmar)
 - [O dashboard](#o-dashboard)
 - [Camada SQL](#camada-sql)
 - [Arquitetura e modelagem](#arquitetura-e-modelagem)
@@ -31,21 +34,43 @@ Dashboard executivo em **SQL Server + Power BI** que mostra onde descontos, canc
 
 ## Pergunta de negócio
 
-> **"O faturamento subiu, mas a margem não acompanhou. Acho que estamos dando desconto demais, e o financeiro reclamou de devolução também. Consegue ver quanto isso está custando e onde está o problema? Quero levar na reunião de diretoria."**
+> "O faturamento subiu, mas a margem não acompanhou. Acho que estamos dando desconto demais, e o financeiro reclamou de devolução também. Consegue ver quanto isso está custando e onde está o problema? Quero levar na reunião de diretoria."
 
-## Principais resultados
+Cenário de treino. Período: 2024 a junho de 2026.
 
-**Venda realizada:** R$ 2,28 mi · **Margem de contribuição estimada:** R$ 372,3 mil (16,3%)
+## Resposta em 30 segundos
 
-| # | Achado | Impacto | O que fazer |
+**Em 2025 a margem acompanhou o faturamento. Em 2026 ela começou a cair.**
+
+**Total do período:** venda realizada de R$ 2,28 mi e margem de contribuição estimada de R$ 372,3 mil (16,3%).
+
+| Comparação | Venda realizada | Margem de contribuição | Desconto |
 |---|---|---|---|
-| 1 | **Desconto é o maior ralo de margem** | ≈ R$ 133,1 mil | Limitar descontos de 15% ou mais |
-| 2 | **Cancelamentos tiram receita** | R$ 130,7 mil | Registrar e tratar os motivos |
-| 3 | **Devoluções consomem margem** | R$ 41,5 mil | Investigar as causas |
-| 4 | **Há produtos que rendem pouco** | Monitor dá prejuízo | Rever Monitor, Desk Lamp e Tablet |
-| 5 | **Há clientes com margem negativa** | −R$ 20,3 mil | Classificar clientes pelo comportamento |
+| 2025 x 2024 | +65,3% (R$ 673 mil → R$ 1,11 mi) | 16,4% → 16,5% | 7,50% → 7,55% |
+| jan–jun 2026 x jan–jun 2025 | −1,4% (R$ 500 mil → R$ 493 mil) | 16,5% → 15,9% | 7,49% → 7,82% |
 
-> ⚠️ Margens são **estimativas** com custos simulados, não lucro real. Só entram pedidos com `Flag_Data_Incompativel = "Normal"`.
+## Onde a margem se perde
+
+**O desconto é o principal ponto.** Quanto maior o desconto, menor a margem:
+
+| Desconto | 0% | 5% | 10% | 15% | 20% | 30% |
+|---|---|---|---|---|---|---|
+| Margem | 22,2% | 18,6% | 14,2% | 9,4% | 4,8% | **−8,8%** |
+
+Depois vêm os cancelamentos (R$ 130,7 mil de receita que não aconteceu) e as devoluções (R$ 41,5 mil de margem).
+
+## O que eu faria
+
+1. **Suspender o desconto de 30%**, que vende com prejuízo.
+2. **Testar um limite para 15% e 20%** em uma categoria, acompanhando volume e margem em reais. Essas faixas ainda dão margem positiva: cortar sem testar pode custar vendas.
+3. **Passar a registrar o motivo** de cancelamentos e devoluções. Hoje a base não informa.
+4. **Rever preço e custo** de Desk Lamp e Tablet. O Monitor é o único com margem negativa, mas o valor é pequeno (−R$ 195).
+
+## O que os dados não permitem afirmar
+
+- Os R$ 133,1 mil de margem perdida com desconto supõem que as mesmas vendas aconteceriam sem desconto. É um teto, não um ganho garantido.
+- Custos e despesas são **simulados**: a margem é uma estimativa, não lucro.
+- Só entram pedidos com `Flag_Data_Incompativel = "Normal"`.
 
 ## O dashboard
 
