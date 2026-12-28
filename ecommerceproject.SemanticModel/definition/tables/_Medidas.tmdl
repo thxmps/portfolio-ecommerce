@@ -1727,7 +1727,7 @@ table _Medidas
 			VAR _mg = [Margem de Contribuição]
 			VAR _mgp = [Margem de Contribuição % sobre Venda Realizada]
 			VAR _ttl = "Impacto das devoluções"
-			VAR _css = "<style>@keyframes fx{from{opacity:0}to{opacity:1}}@keyframes rv{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}}.fl{animation:rv .9s ease-out}.tp{display:none}.tr:hover .tp{display:block}/*tp-std*/.tp{width:300px!important;max-width:calc(100vw - 16px)!important;box-sizing:border-box!important;padding:12px 16px!important;font-size:16px!important;line-height:1.35!important}.tp [style*='font-size:17px'],.tp [style*='font-size:26px'],.tp [style*='font-size:32px']{font-size:19px!important}.tp .ts,.tp [style*='text-transform:uppercase']:empty,.tp [style*='height:6px']{display:none!important}.tp div[style*='justify-content:space-between']{flex-wrap:wrap!important;column-gap:12px!important;row-gap:0!important}.tp div[style*='justify-content:space-between']>:last-child{margin-left:auto}.tp div[style*='justify-content:space-between'] b>span{display:block;text-align:right;font-size:13px}.tp div[style*='grid-template-columns']{grid-template-columns:1fr 0 auto 54px!important;column-gap:6px!important}.tp div+div[style*='justify-content:space-between'],.tp div+div[style*='grid-template-columns']{margin-top:6px!important;padding-top:6px!important;border-top:1px solid rgba(255,255,255,.12)!important}.tp div[style*='justify-content:space-between']>b{text-align:right}.tp div[style*='uppercase']+div[style]{margin-top:0!important;padding-top:0!important;border-top:0!important}</style>"
+			VAR _css = "<style>@keyframes fx{from{opacity:0}to{opacity:1}}@keyframes rv{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}}.tp{display:none}.tr:hover .tp{display:block}/*tp-std*/.tp{width:300px!important;max-width:calc(100vw - 16px)!important;box-sizing:border-box!important;padding:12px 16px!important;font-size:16px!important;line-height:1.35!important}.tp [style*='font-size:17px'],.tp [style*='font-size:26px'],.tp [style*='font-size:32px']{font-size:19px!important}.tp .ts,.tp [style*='text-transform:uppercase']:empty,.tp [style*='height:6px']{display:none!important}.tp div[style*='justify-content:space-between']{flex-wrap:wrap!important;column-gap:12px!important;row-gap:0!important}.tp div[style*='justify-content:space-between']>:last-child{margin-left:auto}.tp div[style*='justify-content:space-between'] b>span{display:block;text-align:right;font-size:13px}.tp div[style*='grid-template-columns']{grid-template-columns:1fr 0 auto 54px!important;column-gap:6px!important}.tp div+div[style*='justify-content:space-between'],.tp div+div[style*='grid-template-columns']{margin-top:6px!important;padding-top:6px!important;border-top:1px solid rgba(255,255,255,.12)!important}.tp div[style*='justify-content:space-between']>b{text-align:right}.tp div[style*='uppercase']+div[style]{margin-top:0!important;padding-top:0!important;border-top:0!important}</style>"
 			VAR _bx = "<div class='tp' style='position:fixed;top:50%;pointer-events:none;z-index:20;width:min(300px,calc(100vw - 16px));box-sizing:border-box;padding:12px 16px;background:#111A24;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.35);font-size:16px;line-height:1.35;white-space:normal;text-align:left;font-weight:400;color:#E6ECF2;"
 			VAR _hh = "'><div style='font-size:19px;font-weight:700;color:#fff'>"
 			VAR _bg = "</div><div style='font-size:19px;font-weight:700;margin-top:4px;color:"
@@ -1741,7 +1741,7 @@ table _Medidas
 			VAR _tip3 = _bx & "right:8px;transform:translateY(-50%)" & _hh & "Venda realizada" & _bg & "#fff'>R$ " & FORMAT(_real, "#,0") & _bd & FORMAT(_nc, "#,0") & " pedidos concluídos"
 			    & _sep & _l & "Margem de contribuição" & _v & IF(_mg < 0, "#FF8A7A", "#fff") & "'>R$ " & FORMAT(_mg, "#,0") & "</b></div>"
 			    & _l & "Margem sobre a venda" & _v & IF(_mg < 0, "#FF8A7A", "#fff") & "'>" & FORMAT(_mgp, "0.0%") & "</b></div></div></div>"
-			VAR _o = "<div style='position:fixed;inset:0;box-sizing:border-box;padding:16px 20px;display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:12px;overflow:hidden;font-family:Segoe UI,Tahoma,Arial,sans-serif;font-size:14.5px;color:#33445A;animation:fx .45s ease-out'>"
+			VAR _o = "<div style='position:fixed;inset:0;box-sizing:border-box;padding:16px 20px;display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:12px;overflow:hidden;font-family:Segoe UI,Tahoma,Arial,sans-serif;font-size:14.5px;color:#33445A'>"
 			VAR _c = "</div>"
 			VAR _hd = "<div style='flex:0 0 auto;font-size:20px;font-weight:600;color:#0F2A43;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>" & _ttl & "</div>"
 			VAR _h = IF(_dev > 0, MIN(MAX(_rd * 126, 12), 30), 0)
@@ -1752,8 +1752,8 @@ table _Medidas
 			VAR _s = FORMAT(_T + _h, "0.0", "en-US")
 			VAR _r = FORMAT(_T + _h + 4, "0.0", "en-US")
 			VAR _r2 = FORMAT(_T + _h + 16, "0.0", "en-US")
-			VAR _red = IF(_h = 0, "", "<path d='M104,64 C184,64 199," & _a & " 274," & _a & " L364," & _a & " Q376," & _m & " 364," & _b & " L274," & _b & " C204," & _b & " 189," & _s & " 114," & _s & " Z' fill='url(#cvR)' filter='url(#cvS)'/>")
-			VAR _main = "<path d='M12,64 H114 C184,64 194," & _r & " 264," & _r & " H360 Q372," & _r & " 372," & _r2 & " V178 Q372,190 360,190 H12 Q0,190 0,178 V76 Q0,64 12,64 Z' fill='url(#cvM)' filter='url(#cvS)'/>"
+			VAR _red = IF(_h = 0, "", "<path d='M104,64 C184,64 199," & _a & " 274," & _a & " L364," & _a & " Q376," & _m & " 364," & _b & " L274," & _b & " C204," & _b & " 189," & _s & " 114," & _s & " Z' fill='url(#cvR)'/>")
+			VAR _main = "<path d='M12,64 H114 C184,64 194," & _r & " 264," & _r & " H360 Q372," & _r & " 372," & _r2 & " V178 Q372,190 360,190 H12 Q0,190 0,178 V76 Q0,64 12,64 Z' fill='url(#cvM)'/>"
 			VAR _svg = "<svg class='fl' viewBox='0 0 372 196' preserveAspectRatio='xMidYMid meet' style='position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible'><defs><linearGradient id='cvM' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#0B2559'/><stop offset='1' stop-color='#1B5BDB'/></linearGradient><linearGradient id='cvR' gradientUnits='userSpaceOnUse' x1='104' y1='0' x2='372' y2='0'><stop offset='0' stop-color='#1B5BDB'/><stop offset='.5' stop-color='#B3261E'/><stop offset='1' stop-color='#E2574B'/></linearGradient><filter id='cvS' x='-10%' y='-30%' width='120%' height='170%'><feDropShadow dx='0' dy='4' stdDeviation='4' flood-color='#0F2A43' flood-opacity='.22'/></filter></defs>"
 			    & _red & _main
 			    & "<text x='372' y='10' font-size='12' fill='#7A8A9C' text-anchor='end'>Devolvido · " & FORMAT(_rd, "0.0%") & "</text>"
@@ -3043,10 +3043,36 @@ table _Medidas
 			VAR _fPe = IF(ABS(_pe) >= 10000, FORMAT(_pe / 1000, "#,0.0") & " mil", FORMAT(_pe, "#,0"))
 			VAR _fMn = IF(ABS(_mn) >= 10000, FORMAT(_mn / 1000, "#,0.0") & " mil", FORMAT(_mn, "#,0"))
 			VAR _fCanc = IF(ABS(_canc) >= 10000, FORMAT(_canc / 1000, "#,0.0") & " mil", FORMAT(_canc, "#,0"))
-			VAR _ans = IF(_est > _pe && _est > 0,
-			    "O dinheiro na mesa está principalmente no <span style='color:#F2C988'>desconto</span>: ele tira cerca de " & FORMAT(DIVIDE(_est, _pe), "0.0") & " vezes mais margem do que as devoluções." & IF(NOT ISBLANK(_T), " " & FORMAT(_shT, "0%") & " dessa perda vem de descontos de " & _T & "% ou mais.", ""),
-			    "As <span style='color:#FF8A7A'>devoluções</span> tiram mais margem do que o desconto: R$ " & _fPe & " contra ≈ R$ " & _fEst & ".")
-			    & " Além disso, R$ " & _fCanc & " em pedidos foram cancelados antes de virar venda."
+			VAR _anos = FILTER(VALUES(dCalendario[Ano]), [Valor Venda Realizado] > 0)
+			VAR _y1 = MAXX(_anos, dCalendario[Ano])
+			VAR _y0 = _y1 - 1
+			VAR _ms1 = CALCULATETABLE(FILTER(VALUES(dCalendario[MesNum]), [Valor Venda Realizado] > 0), ALL(dCalendario[Ano]), dCalendario[Ano] = _y1)
+			VAR _ms0 = CALCULATETABLE(FILTER(VALUES(dCalendario[MesNum]), [Valor Venda Realizado] > 0), ALL(dCalendario[Ano]), dCalendario[Ano] = _y0)
+			VAR _parc = COUNTROWS(_ms1) < 12
+			VAR _v1 = CALCULATE([Valor Venda Realizado], ALL(dCalendario[Ano]), dCalendario[Ano] = _y1)
+			VAR _v1a = CALCULATE([Valor Venda Realizado], ALL(dCalendario[Ano]), dCalendario[Ano] = _y0, _ms1)
+			VAR _g1 = CALCULATE([Margem de Contribuição % sobre Venda Realizada], ALL(dCalendario[Ano]), dCalendario[Ano] = _y1)
+			VAR _g1a = CALCULATE([Margem de Contribuição % sobre Venda Realizada], ALL(dCalendario[Ano]), dCalendario[Ano] = _y0, _ms1)
+			VAR _tem1 = _v1a > 0
+			VAR _v0 = CALCULATE([Valor Venda Realizado], ALL(dCalendario[Ano]), dCalendario[Ano] = _y0)
+			VAR _v0a = CALCULATE([Valor Venda Realizado], ALL(dCalendario[Ano]), dCalendario[Ano] = _y0 - 1, _ms0)
+			VAR _g0 = CALCULATE([Margem de Contribuição % sobre Venda Realizada], ALL(dCalendario[Ano]), dCalendario[Ano] = _y0)
+			VAR _g0a = CALCULATE([Margem de Contribuição % sobre Venda Realizada], ALL(dCalendario[Ano]), dCalendario[Ano] = _y0 - 1, _ms0)
+			VAR _tem0 = _parc && COUNTROWS(_anos) > 1 && _v0a > 0
+			VAR _ok1 = _g1 - _g1a >= -0.003
+			VAR _ok0 = _g0 - _g0a >= -0.003
+			VAR _per1 = IF(_parc, FORMAT(DATE(2000, MINX(_ms1, dCalendario[MesNum]), 1), "mmm", "pt-BR") & "–" & FORMAT(DATE(2000, MAXX(_ms1, dCalendario[MesNum]), 1), "mmm", "pt-BR") & "/" & _y1, "" & _y1)
+			VAR _veredito = SWITCH(TRUE(),
+			    NOT _tem1, "Sem ano anterior para comparar a margem.",
+			    _tem0, "Em " & _y0 & " a margem " & IF(_ok0, "acompanhou", "não acompanhou") & " as vendas. Em " & _y1 & " " & IF(_ok1, "se manteve.", IF(_ok0, "começou a cair.", "continuou caindo.")),
+			    _ok1, "Em " & _per1 & " a margem acompanhou as vendas.",
+			    "Em " & _per1 & " a margem caiu em relação ao ano anterior.")
+			VAR _lin1 = _per1 & ": venda " & FORMAT(DIVIDE(_v1 - _v1a, _v1a), "+0.0%;-0.0%") & ", margem " & FORMAT(_g1a, "0.0%") & " → " & FORMAT(_g1, "0.0%")
+			VAR _lin0 = _y0 & ": venda " & FORMAT(DIVIDE(_v0 - _v0a, _v0a), "+0.0%;-0.0%") & ", margem " & FORMAT(_g0a, "0.0%") & " → " & FORMAT(_g0, "0.0%")
+			VAR _detalhe = IF(NOT _tem1, "", IF(_tem0, _lin0 & " · ", "") & _lin1)
+			VAR _vazamento = IF(_est > _pe && _est > 0,
+			    "A maior perda está no <span style='color:#F2C988'>desconto</span>: " & FORMAT(DIVIDE(_est, _pe), "0.0") & " vezes a das devoluções.",
+			    "A maior perda está nas <span style='color:#FF8A7A'>devoluções</span>.")
 			VAR _Q = FILTER(GENERATE(GENERATE(VALUES(dCalendario[Ano]), {1, 2, 3, 4}), VAR _k = [Value] VAR _f = FILTER(ALL(dCalendario[MesNum]), dCalendario[MesNum] >= _k * 3 - 2 && dCalendario[MesNum] <= _k * 3) RETURN ROW("@v", CALCULATE([Valor Venda Realizado], KEEPFILTERS(_f)), "@m", CALCULATE([Margem de Contribuição % sobre Venda Realizada], KEEPFILTERS(_f)), "@d", CALCULATE([Desconto Concedido %], KEEPFILTERS(_f)))), [@v] > 0)
 			VAR _qG = ROUND([Margem de Contribuição % sobre Venda Realizada], 3)
 			VAR _qDM = ROUND([Desconto Concedido %], 3)
@@ -3073,7 +3099,7 @@ table _Medidas
 			VAR _icX = "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><line x1='15' y1='9' x2='9' y2='15'/><line x1='9' y1='9' x2='15' y2='15'/></svg>"
 			VAR _bars = "<div style='flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;margin-top:4px'>"
 			    & _gBox & "background:#FBE9E6;color:#B3261E'>" & _icDown & "Margem que deixou de ser gerada" & _gNote & "margem de contribuição estimada</span></div>"
-			    & _bA & "Descontos" & _bB & "vendas com desconto · estimativa" & _bC & _w1 & _bD & "linear-gradient(90deg,#F2C988,#E09F3E)" & _bE & "≈ R$ " & _fEst & "</div></div>"
+			    & _bA & "Descontos" & _bB & "teto: mesmas vendas sem desconto" & _bC & _w1 & _bD & "linear-gradient(90deg,#F2C988,#E09F3E)" & _bE & "≈ R$ " & _fEst & "</div></div>"
 			    & _bA & "Devoluções" & _bB & "produto não recuperado e despesas" & _bC & _w2 & _bD & "linear-gradient(90deg,#E07A6A,#B3261E)" & _bE & "R$ " & _fPe & "</div></div>"
 			    & _bA & "Clientes com margem negativa" & _bB & FORMAT(_nn, "#,0") & " de " & FORMAT(_gN, "#,0") & " clientes" & _bC & _w3 & _bD & "linear-gradient(90deg,#7FC1CD,#1F7A8C)" & _bE & "R$ " & _fMn & "</div></div></div>"
 			    & _gBox & "background:#EEF2F6;color:#44546A'>" & _icX & "Receita que não aconteceu" & _gNote & "pedidos cancelados antes da venda</span></div>"
@@ -3082,27 +3108,41 @@ table _Medidas
 			VAR _pB = "</span><div style='flex:1 1 0;min-width:0;font-size:15.5px;line-height:1.5;color:#33445A'><div style='font-size:18px;font-weight:700;color:#0F2A43;margin-bottom:3px'>"
 			VAR _pC = "</div>"
 			VAR _pZ = "</div></div>"
-			VAR _p1 = _pA & "#E09F3E'>1" & _pB & IF(ISBLANK(_T), "Acompanhar a política de descontos", "Limitar descontos de " & _T & "% ou mais") & _pC
-			    & IF(ISBLANK(_T), "Nenhuma faixa de desconto fica abaixo de 10% de margem no filtro atual.", "Com " & _T & "% a margem cai para " & FORMAT(_mT, "0.0%") & IF(NOT ISBLANK(_mL) && _lim <> _T, ", com " & _lim & "% para " & FORMAT(_mL, "0.0%"), "") & IF(_wd <> _T && _wd <> _lim, " e com " & _wd & "% " & IF(_wm < 0, "fica negativa (" & FORMAT(_wm, "0.0%") & ")", "chega a " & FORMAT(_wm, "0.0%")), "") & ". Essas faixas concentram " & FORMAT(_shT, "0%") & " da margem que o desconto tirou.") & IF(_qtxt = "", "", " " & _qtxt) & _pZ
-			VAR _p2 = _pA & "#B3261E'>2" & _pB & "Rever " & _l3n & _pC
-			    & IF(_nng = 1, MAXX(TOPN(1, _Prd, [@mp], ASC, vw_dim_Produtos[Nome_Produto], ASC), vw_dim_Produtos[Nome_Produto]) & " é o único produto com margem negativa entre os " & _nprd & ". ", IF(_nng > 1, _nng & " produtos têm margem negativa. ", "")) & "Menores margens: " & _l3d & ", contra " & FORMAT(_gTP, "0.0%") & " da empresa." & IF(ISBLANK(_cdn), "", " " & _cdn & " é a categoria em que o desconto mais derruba a margem.") & _pZ
-			VAR _p3 = _pA & "#8FA3B8'>3" & _pB & "Entender cancelamentos e devoluções" & _pC
-			    & IF(_tsim, "As taxas de cancelamento são parecidas em todas as categorias e segmentos (" & FORMAT(_tlo, "0.0%") & " a " & FORMAT(_thi, "0.0%") & "): é um problema de processo.", "Maior cancelamento em " & MAXX(_tCat, vw_dim_Produtos[Categoria_Produto]) & " (" & FORMAT(MAXX(_tCat, [@t]), "0.0%") & ") e no segmento " & MAXX(_tSeg, vw_dim_Clientes[Segmento_Cliente]) & " (" & FORMAT(MAXX(_tSeg, [@t]), "0.0%") & ").") & " A base não registra o motivo, então essa é a primeira lacuna a resolver." & _pZ
-			VAR _p4 = _pA & "#1F7A8C'>4" & _pB & IF(_ns < 2 || _ssim, "Classificar clientes pelo comportamento", "Olhar o segmento " & _sBot) & _pC
-			    & IF(_nn = 0, "Nenhum cliente com margem negativa no filtro atual.", FORMAT(_nn, "#,0") & " clientes têm margem negativa e " & FORMAT(DIVIDE(_nr, _nn), "0%") & " deles devolveram algum pedido.") & IF(_ns < 2 || _ssim, " VIP, Regular e New geram margem por cliente parecida: o segmento não separa quem drena a margem.", " " & _sBot & " tem a menor margem por cliente.") & _pZ
+			VAR _meio = FILTER(_F, [@m] >= 0 && [@m] < 0.1)
+			VAR _meioTxt = CONCATENATEX(_meio, vw_fato_Vendas[Desconto] & "% (" & FORMAT([@m], "0.0%") & ")", " e ", vw_fato_Vendas[Desconto], ASC)
+			VAR _meioNomes = CONCATENATEX(_meio, vw_fato_Vendas[Desconto] & "%", " e ", vw_fato_Vendas[Desconto], ASC)
+			VAR _p1 = _pA & "#E09F3E'>1" & _pB & IF(_wm < 0, "Parar o desconto de " & _wd & "%", "Acompanhar os descontos") & _pC
+			    & IF(_wm < 0, "Dá prejuízo: margem de " & FORMAT(_wm, "0.0%") & ".", "Nenhum desconto dá prejuízo neste filtro.") & _pZ
+			VAR _p2 = _pA & "#E09F3E'>2" & _pB & IF(COUNTROWS(_meio) > 0, "Testar um limite em " & _meioNomes, "Medir se o desconto vende mais") & _pC
+			    & IF(COUNTROWS(_meio) > 0, "Ainda têm margem: " & _meioTxt & ". Testar antes de cortar, para não perder vendas.", "Comparar vendas e margem antes de mudar.") & _pZ
+			VAR _p3 = _pA & "#8FA3B8'>3" & _pB & "Anotar o motivo de cancelamentos e devoluções" & _pC
+			    & "Hoje a base não diz o porquê." & _pZ
+			VAR _pos = TOPN(2, FILTER(_Prd, [@m] >= 0), [@mp], ASC, vw_dim_Produtos[Nome_Produto], ASC)
+			VAR _posN = CONCATENATEX(_pos, vw_dim_Produtos[Nome_Produto], " e ", [@mp], ASC)
+			VAR _posD = CONCATENATEX(_pos, vw_dim_Produtos[Nome_Produto] & " (" & FORMAT([@mp], "0.0%") & ")", " e ", [@mp], ASC)
+			VAR _neg = FILTER(_Prd, [@m] < 0)
+			VAR _negV = -SUMX(_neg, [@m])
+			VAR _negTxt = SWITCH(TRUE(),
+			    _nng = 0, "",
+			    _nng = 1, " " & MAXX(_neg, vw_dim_Produtos[Nome_Produto]) & " dá prejuízo" & IF(_negV < 0.01 * [Margem de Contribuição], ", mas pequeno", "") & " (−R$ " & FORMAT(_negV, "#,0") & ").",
+			    " " & _nng & " produtos dão prejuízo (−R$ " & FORMAT(_negV, "#,0") & ").")
+			VAR _p4 = _pA & "#1F7A8C'>4" & _pB & "Rever preço e custo de " & _posN & _pC
+			    & "Menores margens: " & _posD & " (média " & FORMAT(_gTP, "0.0%") & ")." & _negTxt & _pZ
 			VAR _robo = "<svg width='22' height='22' viewBox='0 0 24 24' fill='none' style='vertical-align:-5px;margin-right:8px'><rect x='4' y='7' width='16' height='12' rx='4' fill='#fff'/><circle cx='9.2' cy='13' r='1.7' fill='#0F2A43'/><circle cx='14.8' cy='13' r='1.7' fill='#0F2A43'/><rect x='11.2' y='3' width='1.6' height='4' rx='.8' fill='#fff'/><circle cx='12' cy='3' r='1.6' fill='#6FD08C'/><rect x='1.5' y='11' width='2' height='4' rx='1' fill='#fff'/><rect x='20.5' y='11' width='2' height='4' rx='1' fill='#fff'/></svg>"
 			VAR _card = "background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(15,42,67,.10),0 4px 14px rgba(15,42,67,.06);padding:22px 26px;box-sizing:border-box;"
 			VAR _h3 = "<div style='font-size:20px;font-weight:600;color:#0F2A43;margin-bottom:4px'>"
 			VAR _qa = "<div style='flex:0 0 auto;border-radius:14px;padding:24px 28px;background:linear-gradient(135deg,#0F2A43,#1F4E6B);color:#fff;box-shadow:0 4px 14px rgba(15,42,67,.18)'>"
 			    & "<div style='font-size:12.5px;font-weight:700;letter-spacing:.5px;color:#9FB1C4;text-transform:uppercase'>A pergunta do negócio</div>"
-			    & "<div style='margin-top:6px;font-size:16px;line-height:1.5;font-style:italic;color:#C9D4DF'>“O faturamento subiu, mas a margem não acompanhou. Acho que estamos dando desconto demais, e o financeiro reclamou de devolução também. Consegue ver quanto isso está custando e onde está o problema? Quero levar na reunião de diretoria.”</div>"
+			    & "<div style='margin-top:6px;font-size:16px;line-height:1.5;font-style:italic;color:#C9D4DF'>“A margem não acompanhou as vendas. É o desconto ou a devolução? Quanto custa?”</div>"
 			    & "<div style='margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);font-size:12.5px;font-weight:700;letter-spacing:.5px;color:#7FD0DD;text-transform:uppercase'>" & _robo & "A resposta</div>"
-			    & "<div style='margin-top:6px;font-size:24px;line-height:1.4;font-weight:600'>" & _ans & "</div></div>"
+			    & "<div style='margin-top:6px;font-size:22px;line-height:1.35;font-weight:600'>" & _veredito & "</div>"
+			    & IF(_detalhe = "", "", "<div style='margin-top:6px;font-size:14px;line-height:1.45;color:#C9D4DF'>" & _detalhe & "</div>")
+			    & "<div style='margin-top:8px;font-size:16.5px;line-height:1.45'>" & _vazamento & "</div></div>"
 			VAR _left = "<div style='flex:1.15 1 0;min-width:0;display:flex;flex-direction:column;gap:20px'>" & _qa
-			    & "<div style='flex:1 1 0;min-height:0;display:flex;flex-direction:column;" & _card & "'>" & _h3 & "Onde o dinheiro fica na mesa</div>" & _bars & "</div></div>"
-			VAR _right = "<div style='flex:1 1 0;min-width:0;display:flex;flex-direction:column;" & _card & "'>" & _h3 & "Prioridades para decisão</div><div style='font-size:14px;color:#7A8A9C'>Em ordem de impacto estimado sobre a margem.</div>" & _p1 & _p2 & _p3 & _p4
+			    & "<div style='flex:1 1 0;min-height:0;display:flex;flex-direction:column;" & _card & "'>" & _h3 & "Onde a margem se perde</div>" & _bars & "</div></div>"
+			VAR _right = "<div style='flex:1 1 0;min-width:0;display:flex;flex-direction:column;" & _card & "'>" & _h3 & "Prioridades para decisão</div><div style='font-size:14px;color:#7A8A9C'>Na ordem sugerida.</div>" & _p1 & _p2 & _p3 & _p4
 			    & "</div>"
-			VAR _ft = "<div style='flex:0 0 auto;display:flex;gap:20px;padding:10px 2px 0;border-top:1px solid #D5DDE6;font-size:13.5px;line-height:1.45;color:#6A7A8E'><div style='flex:1.15 1 0;min-width:0;display:flex;gap:8px'><b style='flex:0 0 auto;color:#44546A'>Notas</b><span>Os valores <b style='color:#44546A'>não devem ser somados</b>: os efeitos se sobrepõem (um cliente negativo pode ter comprado com desconto e devolvido). Cancelamento é receita não realizada; os demais são margem de contribuição estimada.</span></div><div style='flex:1 1 0;min-width:0'>Custos e despesas são simulados (custo de 50% a 75% do preço). Os números indicam a direção e o tamanho do problema, não resultado contábil. Margem de contribuição não é lucro.</div></div>"
+			VAR _ft = "<div style='flex:0 0 auto;padding:10px 2px 0;border-top:1px solid #D5DDE6;font-size:13.5px;line-height:1.45;color:#6A7A8E'><b style='color:#44546A'>Notas:</b> não some os valores, eles se sobrepõem. Os custos são simulados: a margem é uma estimativa, não lucro.</div>"
 			VAR _o = "<style>@keyframes fx{from{opacity:0}to{opacity:1}}</style><div style='position:fixed;inset:0;box-sizing:border-box;padding:20px 24px 14px;display:flex;flex-direction:column;gap:14px;font-family:Segoe UI,Tahoma,Arial,sans-serif;font-size:15px;color:#33445A;overflow:hidden;animation:fx .45s ease-out'>"
 			RETURN
 			IF(_real = 0, _o & "<div style='color:#7A8A9C'>Sem vendas no filtro atual.</div></div>", _o & "<div style='flex:1 1 0;min-height:0;display:flex;gap:20px'>" & _left & _right & "</div>" & _ft & "</div>")
